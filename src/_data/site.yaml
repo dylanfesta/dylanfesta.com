@@ -8,19 +8,19 @@ domain: https://dylanfesta.com
 pathPrefix: /alpha-version/
 
 # Default theme loaded for visitors.
-# Options: academic | swiss | notebook | nordic | cringe
-defaultTheme: academic
+# Options: notebook | swiss | academic | nordic | cringe
+defaultTheme: notebook
 
 # Show the live theme switcher in the footer so you can test and compare themes
 showThemePicker: true
 
 themes:
-  - id: academic
-    label: Academic Paper
-  - id: swiss
-    label: Swiss Sans
   - id: notebook
     label: Lab Notebook
+  - id: swiss
+    label: Swiss Sans
+  - id: academic
+    label: Academic Paper
   - id: nordic
     label: Nordic Slate
   - id: cringe
@@ -29,16 +29,22 @@ themes:
 nav:
   - label: Home
     url: /
-  - label: Research
-    url: /research/
+    description: Homepage & bio
   - label: Publications
     url: /publications/
+    description: My list of publications, with pdfs included
+  - label: Research
+    url: /research/
+    description: What I am working on
   - label: Code
     url: /code/
+    description: Open-source software & packages I coded
   - label: Demos
     url: /demos/
+    description: Interactive simulations based on my research and packages
   - label: Notes
     url: /notes/
+    description: Thoughts, notes, opinions, posts, etc
 
 social:
   - name: ORCID

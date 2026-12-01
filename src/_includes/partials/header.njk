@@ -26,7 +26,14 @@
           {% for item in site.nav %}
             {% set isCurrent = (page.url == item.url) or (item.url != "/" and page.url and page.url.startsWith(item.url)) %}
             <li>
-              <a href="{{ item.url }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ item.label }}</a>
+              <a
+                href="{{ item.url }}"
+                {% if isCurrent %}aria-current="page"{% endif %}
+                {% if item.description %}aria-describedby="nav-tip-{{ loop.index }}"{% endif %}
+              >{{ item.label }}</a>
+              {% if item.description %}
+                <span id="nav-tip-{{ loop.index }}" class="nav-tooltip" role="tooltip">{{ item.description }}</span>
+              {% endif %}
             </li>
           {% endfor %}
         </ul>
@@ -38,6 +45,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <span class="visually-hidden">Switch to dark theme</span>
+          <span class="nav-tooltip" aria-hidden="true">Switch to dark theme</span>
         </span>
         <span class="scheme-option-light">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,6 +60,7 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
           <span class="visually-hidden">Switch to light theme</span>
+          <span class="nav-tooltip" aria-hidden="true">Switch to light theme</span>
         </span>
       </button>
     </div>

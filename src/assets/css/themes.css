@@ -6,8 +6,7 @@
      Each theme defines light/dark color pairs plus typography & border tokens.
      ========================================================================== */
 
-  /* Theme 1 (Default): Academic Paper — Tufte & LaTeX-inspired serif */
-  :root,
+  /* Theme 3: Academic Paper — Warm editorial serif */
   :root[data-theme="academic"] {
     --bg-light: #fbf9f4;
     --bg-dark: #14171c;
@@ -22,8 +21,8 @@
     --border-light: #dcd5c7;
     --border-dark: #333946;
 
-    --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: "Source Serif 4", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    --font-heading: "Source Serif 4", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
     --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
     --heading-weight: 600;
     --radius: 0.2rem;
@@ -57,7 +56,8 @@
     --card-shadow: none;
   }
 
-  /* Theme 3: Technical Mono / Lab Notebook — Forest & amber accents */
+  /* Theme 1 (Default): Technical Mono / Lab Notebook — Forest & amber accents */
+  :root,
   :root[data-theme="notebook"] {
     --bg-light: #f4f6f1;
     --bg-dark: #111613;

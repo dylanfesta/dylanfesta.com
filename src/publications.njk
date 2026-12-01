@@ -2,10 +2,29 @@
 layout: layouts/base.njk
 title: Publications
 heading: Publications
-intro: "[Optional note — e.g., Curated list; full record on ORCID]"
+
 ---
-<div class="template-notice prose">
-  <strong>[Template placeholder]</strong> Curate, reorder, or annotate entries in <code>src/_data/publications.yaml</code>.
+{% from "partials/social-icon.njk" import socialIcon %}
+
+<div class="pub-see-also">
+  <span>see also...</span>
+  <ul class="social-links" role="list">
+    {% for profile in site.social %}
+      {% if profile.icon == "orcid" %}
+        <li>
+          <a href="{{ profile.url }}" rel="me noopener noreferrer">
+            {{ socialIcon(profile.icon) }}
+            <span>{{ profile.name }}</span>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="template-notice prose" style="display: none;">
+  <strong>[Template placeholder]</strong> Curate, reorder, or annotate entries
+  in <code>src/_data/publications.yaml</code>.
 </div>
 
 <ul class="pub-list" role="list">
@@ -15,14 +34,72 @@ intro: "[Optional note — e.g., Curated list; full record on ORCID]"
       <div class="pub-title">{{ pub.title }}</div>
       <div class="pub-authors">{{ pub.authors }}</div>
       <div class="pub-venue">{{ pub.venue }}</div>
-      {% if pub.note %}
-        <div class="pub-authors">{{ pub.note }}</div>
+      {% if pub.image or pub.summary %}
+        <div class="pub-details">
+          {% if pub.image %}
+            <img
+              class="pub-thumb"
+              src="{{ pub.image }}"
+              alt="{{ pub.imageAlt or ('Figure for ' + pub.title) }}"
+              width="160"
+              height="100"
+              loading="lazy"
+              decoding="async"
+            >
+          {% endif %}
+          {% if pub.summary %}
+            <div class="pub-summary">
+              {% for para in pub.summary %}
+                <p>{{ para }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
       {% endif %}
       {% if pub.doi or pub.pdf or pub.code or pub.demo %}
         <div class="pub-links">
-          {% if pub.doi %}<a href="{{ pub.doi }}">DOI</a>{% endif %}
-          {% if pub.pdf %}<a href="{{ pub.pdf }}">PDF</a>{% endif %}
-          {% if pub.code %}<a href="{{ pub.code }}">Code</a>{% endif %}
+          {% if pub.pdf %}
+            <a
+              class="pub-pdf-btn"
+              href="{{ pub.pdf }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z">
+                </path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span>PDF</span>
+            </a>
+          {% endif %}
+          {% if pub.doi %}
+            <a
+              class="pub-doi-link"
+              href="{{ pub.doi }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >DOI: {{
+                pub.doi | replace("https://doi.org/", "") | replace("http://doi.org/", "")
+              }}</a>
+          {% endif %}
+          {% if pub.code %}<a
+              href="{{ pub.code }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Code</a>{% endif %}
           {% if pub.demo %}<a href="{{ pub.demo }}">Demo</a>{% endif %}
         </div>
       {% endif %}

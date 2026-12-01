@@ -1,6 +1,7 @@
 @layer base, theme, layout, components, utilities;
 
 @layer base {
+
   html,
   body,
   header,
@@ -101,7 +102,7 @@
     font-size: 0.9em;
   }
 
-  :not(pre) > code {
+  :not(pre)>code {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -140,6 +141,7 @@
 }
 
 @layer components {
+
   /* ==========================================================================
      Responsive Site Header & Popover Navigation
      ========================================================================== */
@@ -157,7 +159,7 @@
       gap: 1rem;
     }
 
-    .header-inner > * {
+    .header-inner>* {
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -235,7 +237,7 @@
       border-radius: var(--radius);
       box-shadow: var(--card-shadow);
 
-      & li + li {
+      & li+li {
         margin-block-start: 0.15rem;
       }
 
@@ -266,6 +268,90 @@
     .site-menu[popover]:is(:popover-open, .\:popover-open) {
       display: block;
     }
+
+    .site-menu .nav-tooltip {
+      display: none;
+    }
+
+    .scheme-toggle {
+      position: relative;
+
+      .nav-tooltip {
+        display: block;
+        position: absolute;
+        inset-block-start: calc(100% + 0.45rem);
+        inset-inline-end: 0;
+        translate: 0 -0.2rem;
+        z-index: 20;
+        inline-size: max-content;
+        max-inline-size: 16rem;
+        white-space: nowrap;
+        text-align: center;
+        padding-block: 0.35rem;
+        padding-inline: 0.65rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
+        color: var(--text);
+        background-color: var(--surface);
+        border: var(--border-width) var(--border-style) var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 140ms ease 0s,
+          translate 140ms ease 0s,
+          visibility 140ms ease 0s;
+      }
+
+      &:is(:hover, :focus-visible) .nav-tooltip {
+        opacity: 1;
+        visibility: visible;
+        translate: 0 0;
+        transition-delay: 0.3s;
+      }
+    }
+
+    .scheme-toggle {
+      position: relative;
+
+      .nav-tooltip {
+        display: block;
+        position: absolute;
+        inset-block-start: calc(100% + 0.45rem);
+        inset-inline-end: 0;
+        translate: 0 -0.2rem;
+        z-index: 20;
+        inline-size: max-content;
+        max-inline-size: 16rem;
+        white-space: nowrap;
+        text-align: center;
+        padding-block: 0.35rem;
+        padding-inline: 0.65rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
+        color: var(--text);
+        background-color: var(--surface);
+        border: var(--border-width) var(--border-style) var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 140ms ease 0s,
+          translate 140ms ease 0s,
+          visibility 140ms ease 0s;
+      }
+
+      &:is(:hover, :focus-visible) .nav-tooltip {
+        opacity: 1;
+        visibility: visible;
+        translate: 0 0;
+        transition-delay: 0.3s;
+      }
+    }
   }
 
   /* Inline Navigation when header has enough room */
@@ -290,7 +376,11 @@
       background: transparent;
       box-shadow: none;
 
-      & li + li {
+      & li {
+        position: relative;
+      }
+
+      & li+li {
         margin-block-start: 0;
       }
 
@@ -303,10 +393,62 @@
           color: var(--accent);
         }
       }
+
+      .nav-tooltip {
+        display: block;
+        position: absolute;
+        inset-block-start: calc(100% + 0.45rem);
+        inset-inline-start: 50%;
+        translate: -50% -0.2rem;
+        z-index: 20;
+        inline-size: max-content;
+        max-inline-size: 16rem;
+        white-space: normal;
+        text-align: center;
+        padding-block: 0.35rem;
+        padding-inline: 0.65rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
+        color: var(--text);
+        background-color: var(--surface);
+        border: var(--border-width) var(--border-style) var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 140ms ease 0s,
+          translate 140ms ease 0s,
+          visibility 140ms ease 0s;
+      }
+
+      & li:last-child .nav-tooltip {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+        translate: 0 -0.2rem;
+      }
+
+      & li:has(> a:is(:hover, :focus-visible)) .nav-tooltip {
+        opacity: 1;
+        visibility: visible;
+        translate: -50% 0;
+        transition-delay: 0.3s;
+      }
+
+      & li:last-child:has(> a:is(:hover, :focus-visible)) .nav-tooltip {
+        translate: 0 0;
+      }
     }
 
     .site-menu::backdrop {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .nav-tooltip {
+      transition: none;
     }
   }
 
@@ -321,6 +463,7 @@
     .scheme-option-light {
       display: none;
     }
+
     .scheme-option-dark {
       display: inline-flex;
       align-items: center;
@@ -332,6 +475,7 @@
       .scheme-option-dark {
         display: none;
       }
+
       .scheme-option-light {
         display: inline-flex;
         align-items: center;
@@ -343,6 +487,7 @@
     .scheme-option-dark {
       display: none;
     }
+
     .scheme-option-light {
       display: inline-flex;
       align-items: center;
@@ -438,6 +583,19 @@
     margin-block-end: 2rem;
   }
 
+  .pub-see-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: 0 1.75rem;
+    color: var(--muted);
+
+    .social-links {
+      margin-block: 0;
+    }
+  }
+
   .template-notice {
     background-color: var(--surface);
     border-inline-start: 3px solid var(--accent);
@@ -503,11 +661,8 @@
   }
 
   .pub-item {
-    padding-block: 1.15rem;
-
-    &:not(:last-child) {
-      border-block-end: 1px solid var(--border);
-    }
+    padding-block: 1.25rem;
+    border-block-start: 1px solid var(--border);
 
     .pub-year {
       font-family: var(--font-mono);
@@ -534,13 +689,79 @@
       margin-block: 0.15rem;
     }
 
+    .pub-details {
+      display: grid;
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+      margin-block: 0.75rem 0.55rem;
+
+      @media (max-width: 34rem) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pub-thumb {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background-color: var(--surface);
+      border: var(--border-width) var(--border-style) var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+    }
+
+    .pub-summary {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text);
+
+      & p {
+        margin-block: 0 0.55rem;
+      }
+
+      & p:last-child {
+        margin-block-end: 0;
+      }
+    }
+
     .pub-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-block-start: 0.45rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-start: 0.55rem;
       font-family: var(--font-mono);
       font-size: 0.84rem;
+    }
+
+    .pub-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-block: 0.2rem;
+      padding-inline: 0.55rem;
+      background-color: var(--surface);
+      color: var(--text);
+      border: var(--border-width) var(--border-style) var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      text-decoration: none;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: border-color 150ms ease, color 150ms ease;
+
+      & svg {
+        flex-shrink: 0;
+        color: var(--accent);
+      }
+
+      &:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
     }
   }
 

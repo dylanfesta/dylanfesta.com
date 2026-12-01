@@ -6,27 +6,72 @@
   venue: bioRxiv preprint
   year: 2026
   doi: https://doi.org/10.64898/2026.10.26.760407
-  note: "[Optional one-line note or summary placeholder]"
+  pdf: /assets/pdfs/cusseddu-2026-heterogeneous-plasticity.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "[Placeholder paragraph 1] Brief overview of the scientific question and how heterogeneous plasticity rules shape connectivity in recurrent neural networks."
+    - "[Placeholder paragraph 2] Key takeaway or computational implication of the resulting network structures and dynamics."
+    - "[Placeholder paragraph 3] Just more random nonsense, LOL, whatever."
 
 - title: Structured stabilization in recurrent neural circuits through inhibitory synaptic plasticity
   authors: Dylan Festa, Claudia Cusseddu, Julijana Gjorgjieva
   venue: eLife (Reviewed Preprint)
   year: 2025
   doi: https://doi.org/10.7554/eLife.111666.1
+  pdf: /assets/pdfs/festa-2025-structured-stabilization.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "[Placeholder paragraph 1] Short summary of how inhibitory synaptic plasticity stabilizes structured excitatory subnetworks in recurrent circuits."
+    - "[Placeholder paragraph 2] Main theoretical prediction or modeling result and its relevance to cortical computation."
+
+- title: Formation and computational implications of assemblies in neural circuits
+  authors: Christoph Miehl, Sebastian Onasch, Dylan Festa, Julijana Gjorgjieva
+  venue: The Journal of Physiology, 601(15), 3071–3090
+  year: 2023
+  doi: https://doi.org/10.1113/JP282750
+  pdf: /assets/pdfs/miehl-2023-assemblies-neural-circuits.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "[Placeholder paragraph 1] Overview of synaptic plasticity mechanisms underlying the emergence and maintenance of neuronal assemblies."
+    - "[Placeholder paragraph 2] Discussion of how these assemblies support memory, sequence generation, and robust circuit computation."
 
 - title: Adaptation of Drosophila larva foraging in response to changes in food resources
   authors: Marina E. Wosniack, Dylan Festa, Nan Hu, Julijana Gjorgjieva, Jimena Berni
   venue: eLife, 11, e75826
   year: 2022
   doi: https://doi.org/10.7554/eLife.75826
+  pdf: /assets/pdfs/wosniack-2022-drosophila-foraging.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "[Placeholder paragraph 1] Summary of how Drosophila larvae adapt their foraging strategies when encountering changing food distributions."
+    - "[Placeholder paragraph 2] Highlight of the behavioral experiments and quantitative model linking exploration-exploitation trade-offs to resource availability."
 
 - title: Neuronal variability reflects probabilistic inference tuned to natural image statistics
   authors: Dylan Festa, Amir Aschner, Aida Davila, Adam Kohn, Ruben Coen-Cagli
   venue: Nature Communications, 12, 3635
   year: 2021
   doi: https://doi.org/10.1038/s41467-021-23838-x
+  pdf: /assets/pdfs/festa-2021-neuronal-variability.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "We established a normative model of visual perception based on probability inference, based on Gaussian scale mixtures. The presence of surround information reduces the uncertainty of the center signal."
+    - "We then compared the model's predictions to experimental data from macaque V1 recordings, assuming that the uncertainty is represented by response variability."
+
+- title: A Rate-based Model of Memory Storage in Neural Circuits
+  authors: Dylan Festa
+  venue: PhD Thesis, Department of Engineering (Computational and Biological Learning Lab), University of Cambridge
+  year: 2017
+  pdf: /assets/pdfs/festa-2017-phd-thesis.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "My PhD thesis reports several extensions of the model proposed in NeurIPS 2014 (see below). I trained attractor networks with supralinear dynamics, and dense, analog memories. I show through numerical testing that the capacity is equivalent to the number of units designated as auxiliary within the network."
+    - "I also show how memories can be cued, recalled and mantained through oscillations."
 
 - title: Analog Memories in a Balanced Rate-Based Network of E-I Neurons
   authors: Dylan Festa, Guillaume Hennequin, Máté Lengyel
   venue: Advances in Neural Information Processing Systems (NeurIPS)
   year: 2014
+  pdf: /assets/pdfs/festa-2014-analog-memories.pdf
+  image: /assets/img/pub-placeholder.svg
+  summary:
+    - "We implemented an attractor network with excitatory and inhibitory units, trained by minimization of smoothed spectral abscissa."
