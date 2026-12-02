@@ -9,6 +9,10 @@ avatarAlt: Portrait of Dylan Festa
 contactNote: ""
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+A computational neuroscientist with extensive research experience in neural circuits, plasticity, probabilistic inference, and data analysis.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+I conducted my research across top institutions in UK, Germany, and USA, with contributions spanning modeling, numerical and analytical methods, neural data preprocessing, spike-sorting, and teaching.
+
+These days I am pursuing ongoing independent research projects and open-source tool development, alongside collaborations in modeling and analysis.
+
+If you are a fellow scientist, student, or researcher—no matter the field—please check out [RSS-DecisionRanking4Science](https://github.com/dylanfesta/RSS-DecisionRanking4Science), an open-source, cross-platform app that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models.

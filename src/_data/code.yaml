@@ -1,6 +1,11 @@
 # Manually curated open-source repositories & tools (seeded from github.com/dylanfesta).
 # Edit descriptions or add links/tags freely.
 
+- name: "RSS-DecisionRanking4Science"
+  language: "Rust/Tauri/JavaScript (vibecoded)"
+  url: https://github.com/dylanfesta/RSS-DecisionRanking4Science
+  description: "Local, cross-platform desktop app and CLI that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models."
+
 - name: HawkesSimulator.jl
   language: Julia
   url: https://github.com/dylanfesta/HawkesSimulator.jl
