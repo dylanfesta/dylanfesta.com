@@ -7,7 +7,7 @@ heading: Publications
 {% from "partials/social-icon.njk" import socialIcon %}
 
 <div class="pub-see-also">
-  <span>see also...</span>
+  <span>see also my</span>
   <ul class="social-links" role="list">
     {% for profile in site.social %}
       {% if profile.icon == "orcid" %}
@@ -30,22 +30,21 @@ heading: Publications
 <ul class="pub-list" role="list">
   {% for pub in publications %}
     <li class="pub-item">
-      <div class="pub-year">{{ pub.year }}</div>
       <div class="pub-title">{{ pub.title }}</div>
       <div class="pub-authors">{{ pub.authors }}</div>
-      <div class="pub-venue">{{ pub.venue }}</div>
+      <div class="pub-venue">{{ pub.venue }}{% if pub.year %} ({{ pub.year }}){% endif %}</div>
       {% if pub.image or pub.summary %}
         <div class="pub-details">
           {% if pub.image %}
-            <img
-              class="pub-thumb"
-              src="{{ pub.image }}"
-              alt="{{ pub.imageAlt or ('Figure for ' + pub.title) }}"
-              width="160"
-              height="100"
-              loading="lazy"
-              decoding="async"
-            >
+            <div class="pub-thumb-cell">
+              <img
+                class="pub-thumb"
+                src="{{ pub.image }}"
+                alt="{{ pub.imageAlt or ('Figure for ' + pub.title) }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
           {% endif %}
           {% if pub.summary %}
             <div class="pub-summary">
@@ -60,10 +59,12 @@ heading: Publications
         <div class="pub-links">
           {% if pub.pdf %}
             <a
-              class="pub-pdf-btn"
+              class="pub-btn"
               href="{{ pub.pdf }}"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open PDF in new tab"
+              title="Open PDF in new tab"
             >
               <svg
                 aria-hidden="true"
@@ -85,24 +86,124 @@ heading: Publications
               <span>PDF</span>
             </a>
           {% endif %}
-          {% if pub.doi %}
+          {% if pub.code %}
             <a
-              class="pub-doi-link"
-              href="{{ pub.doi }}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >DOI: {{
-                pub.doi | replace("https://doi.org/", "") | replace("http://doi.org/", "")
-              }}</a>
-          {% endif %}
-          {% if pub.code %}<a
+              class="pub-btn"
               href="{{ pub.code }}"
               target="_blank"
               rel="noopener noreferrer"
-            >Code</a>{% endif %}
+              aria-label="Open codebase in new tab"
+              title="Open codebase in new tab"
+            >
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Code</span>
+            </a>
+          {% endif %}
+          {% if pub.doi %}
+            {%
+              set doiId = pub.doi | replace("https://doi.org/", "") | replace("http://doi.org/", "")
+            %}
+            <span class="pub-btn-group">
+              <a
+                class="pub-btn-main"
+                href="{{ pub.doi }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open DOI link"
+                title="Open DOI link in new tab"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                  </path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>DOI: {{ doiId }}</span>
+              </a>
+              <button
+                type="button"
+                class="pub-btn-copy"
+                data-copy-doi="{{ doiId }}"
+                aria-label="Copy DOI {{ doiId }}"
+                title="Copy DOI"
+              >
+                <svg
+                  class="icon-copy"
+                  aria-hidden="true"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1">
+                  </path>
+                </svg>
+                <svg
+                  class="icon-check"
+                  aria-hidden="true"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </span>
+          {% endif %}
           {% if pub.demo %}<a href="{{ pub.demo }}">Demo</a>{% endif %}
         </div>
       {% endif %}
     </li>
   {% endfor %}
 </ul>
+
+<script>
+document.addEventListener("click", async (event) => {
+  const btn = event.target.closest("[data-copy-doi]");
+  if (!btn) return;
+  const doi = btn.dataset.copyDoi;
+  try {
+    await navigator.clipboard.writeText(doi);
+    btn.dataset.copied = "true";
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      delete btn.dataset.copied;
+    }, 1500);
+  } catch {
+    // Clipboard API unavailable
+  }
+});
+</script>

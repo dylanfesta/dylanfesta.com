@@ -1,5 +1,3 @@
-# Manually curated publications list (seeded from ORCID 0000-0003-3803-1542).
-# Add, reorder, or edit entries freely; optional links (doi, pdf, code, demo) render automatically.
 
 - title: Heterogeneous plasticity rules generate diverse structures in recurrent networks
   authors: Claudia Cusseddu, Dylan Festa, Christoph Miehl, Julijana Gjorgjieva
@@ -7,22 +5,24 @@
   year: 2026
   doi: https://doi.org/10.64898/2026.10.26.760407
   pdf: /assets/pdfs/cusseddu-2026-heterogeneous-plasticity.pdf
-  image: /assets/img/pub-placeholder.svg
+  code: https://github.com/comp-neural-circuits/excitatory-stdp-motifs
+  image: /assets/img/cussedduetal001.png
   summary:
-    - "[Placeholder paragraph 1] Brief overview of the scientific question and how heterogeneous plasticity rules shape connectivity in recurrent neural networks."
-    - "[Placeholder paragraph 2] Key takeaway or computational implication of the resulting network structures and dynamics."
-    - "[Placeholder paragraph 3] Just more random nonsense, LOL, whatever."
+    - "How do local changes at individual synapses give rise to structured recurrent connectivity? To address this question, we considered pairwise spike-timing dependent plasticity (STDP) between excitatory neurons, mapping different STDP rules to different stable connectivity structures. Analytic results obtained on triples of excitatory neurons generalize well to large networks."
+    - "When considering experimentally observed connectomics, we found that no single rule gives rise to the complete distribution. We therefore mixed STDP rules and showed that multiple solutions (degeneracy) can explain the observed connectivity."
 
 - title: Structured stabilization in recurrent neural circuits through inhibitory synaptic plasticity
   authors: Dylan Festa, Claudia Cusseddu, Julijana Gjorgjieva
   venue: eLife (Reviewed Preprint)
-  year: 2025
+  year: 2026
   doi: https://doi.org/10.7554/eLife.111666.1
   pdf: /assets/pdfs/festa-2025-structured-stabilization.pdf
-  image: /assets/img/pub-placeholder.svg
+  code: https://github.com/comp-neural-circuits/structured-stabilization-in-recurrent-neural-circuits/
+  image: /assets/img/festaetal001.png
   summary:
-    - "[Placeholder paragraph 1] Short summary of how inhibitory synaptic plasticity stabilizes structured excitatory subnetworks in recurrent circuits."
-    - "[Placeholder paragraph 2] Main theoretical prediction or modeling result and its relevance to cortical computation."
+    - "Inhibitory (I) neurons stabilize (recurrent) excitatory (E) neural activity, while at the same time producing non-random and non-homgeneous connectivity patterns. In this work we considered how inhibitory spike-timing dependent plasticity (iSTDP) can both stabilize dynamics while generating structure."
+    - "We found through numerics and analytics that the shape and parameters of iSTDP can promote different E/I motifs, such as mutual connections, and lateral inhibition."
+    - "We also examine large-scale self-organization and in circuits initialized with a ring topology. We see the emergence of modular spontaneous activity along with functional properties such as surround suppression."
 
 - title: Formation and computational implications of assemblies in neural circuits
   authors: Christoph Miehl, Sebastian Onasch, Dylan Festa, Julijana Gjorgjieva
@@ -30,10 +30,9 @@
   year: 2023
   doi: https://doi.org/10.1113/JP282750
   pdf: /assets/pdfs/miehl-2023-assemblies-neural-circuits.pdf
-  image: /assets/img/pub-placeholder.svg
+  image: /assets/img/miehletal001.jpg
   summary:
-    - "[Placeholder paragraph 1] Overview of synaptic plasticity mechanisms underlying the emergence and maintenance of neuronal assemblies."
-    - "[Placeholder paragraph 2] Discussion of how these assemblies support memory, sequence generation, and robust circuit computation."
+    - "Review paper on neural assemblies."
 
 - title: Adaptation of Drosophila larva foraging in response to changes in food resources
   authors: Marina E. Wosniack, Dylan Festa, Nan Hu, Julijana Gjorgjieva, Jimena Berni
@@ -52,7 +51,7 @@
   year: 2021
   doi: https://doi.org/10.1038/s41467-021-23838-x
   pdf: /assets/pdfs/festa-2021-neuronal-variability.pdf
-  image: /assets/img/pub-placeholder.svg
+  image: /assets/img/festaetal010.png
   summary:
     - "We established a normative model of visual perception based on probability inference, based on Gaussian scale mixtures. The presence of surround information reduces the uncertainty of the center signal."
     - "We then compared the model's predictions to experimental data from macaque V1 recordings, assuming that the uncertainty is represented by response variability."
