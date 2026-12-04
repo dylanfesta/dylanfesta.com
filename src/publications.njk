@@ -20,6 +20,7 @@ heading: Publications
       {% endif %}
     {% endfor %}
   </ul>
+  <span class="pub-star-legend"><sup class="pub-star" aria-hidden="true">★</sup> Highlighted work</span>
 </div>
 
 <div class="template-notice prose" style="display: none;">
@@ -29,8 +30,8 @@ heading: Publications
 
 <ul class="pub-list" role="list">
   {% for pub in publications %}
-    <li class="pub-item">
-      <div class="pub-title">{{ pub.title }}</div>
+    <li class="pub-item{% if pub.hasstar %} is-starred{% endif %}">
+      <div class="pub-title">{{ pub.title }}{% if pub.hasstar %}<sup class="pub-star" aria-hidden="true">★</sup>{% endif %}</div>
       <div class="pub-authors">{{ pub.authors }}</div>
       <div class="pub-venue">{{ pub.venue }}{% if pub.year %} ({{ pub.year }}){% endif %}</div>
       {% if pub.image or pub.summary %}

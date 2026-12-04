@@ -3,6 +3,7 @@
   authors: Claudia Cusseddu, Dylan Festa, Christoph Miehl, Julijana Gjorgjieva
   venue: bioRxiv preprint
   year: 2026
+  hasstar: false
   doi: https://doi.org/10.64898/2026.10.26.760407
   pdf: /assets/pdfs/cusseddu-2026-heterogeneous-plasticity.pdf
   code: https://github.com/comp-neural-circuits/excitatory-stdp-motifs
@@ -15,6 +16,7 @@
   authors: Dylan Festa, Claudia Cusseddu, Julijana Gjorgjieva
   venue: eLife (Reviewed Preprint)
   year: 2026
+  hasstar: true
   doi: https://doi.org/10.7554/eLife.111666.1
   pdf: /assets/pdfs/festa-2025-structured-stabilization.pdf
   code: https://github.com/comp-neural-circuits/structured-stabilization-in-recurrent-neural-circuits/
@@ -28,6 +30,7 @@
   authors: Christoph Miehl, Sebastian Onasch, Dylan Festa, Julijana Gjorgjieva
   venue: The Journal of Physiology, 601(15), 3071–3090
   year: 2023
+  hasstar: false
   doi: https://doi.org/10.1113/JP282750
   pdf: /assets/pdfs/miehl-2023-assemblies-neural-circuits.pdf
   image: /assets/img/miehletal001.jpg
@@ -38,6 +41,7 @@
   authors: Marina E. Wosniack, Dylan Festa, Nan Hu, Julijana Gjorgjieva, Jimena Berni
   venue: eLife, 11, e75826
   year: 2022
+  hasstar: false
   doi: https://doi.org/10.7554/eLife.75826
   pdf: /assets/pdfs/wosniack-2022-drosophila-foraging.pdf
   image: /assets/img/pub-placeholder.svg
@@ -49,6 +53,7 @@
   authors: Dylan Festa, Amir Aschner, Aida Davila, Adam Kohn, Ruben Coen-Cagli
   venue: Nature Communications, 12, 3635
   year: 2021
+  hasstar: true
   doi: https://doi.org/10.1038/s41467-021-23838-x
   pdf: /assets/pdfs/festa-2021-neuronal-variability.pdf
   image: /assets/img/festaetal010.png
@@ -60,6 +65,7 @@
   authors: Dylan Festa
   venue: PhD Thesis, Department of Engineering (Computational and Biological Learning Lab), University of Cambridge
   year: 2017
+  hasstar: true
   pdf: /assets/pdfs/festa-2017-phd-thesis.pdf
   image: /assets/img/pub-placeholder.svg
   summary:
@@ -70,6 +76,7 @@
   authors: Dylan Festa, Guillaume Hennequin, Máté Lengyel
   venue: Advances in Neural Information Processing Systems (NeurIPS)
   year: 2014
+  hasstar: false
   pdf: /assets/pdfs/festa-2014-analog-memories.pdf
   image: /assets/img/pub-placeholder.svg
   summary:

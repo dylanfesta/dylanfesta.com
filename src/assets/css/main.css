@@ -594,6 +594,19 @@
     .social-links {
       margin-block: 0;
     }
+
+    .pub-star-legend {
+      margin-inline-start: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  }
+
+  .pub-star {
+    color: var(--accent);
+    font-size: 0.72em;
+    margin-inline-start: 0.2em;
+    line-height: 1;
   }
 
   .template-notice {
@@ -663,6 +676,13 @@
   .pub-item {
     padding-block: 1.25rem;
     border-block-start: 1px solid var(--border);
+
+    &.is-starred {
+      .pub-title {
+        font-weight: 700;
+        color: var(--accent);
+      }
+    }
 
     .pub-year {
       font-family: var(--font-mono);
