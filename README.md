@@ -55,7 +55,7 @@ In **Cloudflare Pages**:
 
 The website source code, templates, stylesheets, and interactive demos in this repository are released under the [CC0 1.0 Universal](LICENSE) public domain dedication.
 
-**Exceptions:** Scientific publication PDFs (`src/assets/pdfs/`) and associated paper figures (`src/assets/img/`) are **not** covered by CC0. They remain subject to the respective licenses and copyright terms of their original journals, preprint servers (such as bioRxiv), and authors — please refer to each publication's DOI or publisher page for reuse terms.
+**Exceptions:** Scientific publication PDFs (`src/assets/pdfs/`) and associated paper figures (`src/assets/img/`) are **not** covered by CC0. They remain subject to the respective licenses and copyright terms of their original journals, preprint servers (such as bioRxiv), and authors — please refer to each publication's DOI or publisher page for reuse terms. For papers published in non-open-access journals, please do not open or download the PDF unless you have access through a personal or institutional subscription.
 
 ## Acknowledgements
 
