@@ -52,6 +52,47 @@ hidePageHeader: true
   </ul>
 </section>
 
+<section class="home-social" aria-labelledby="social-heading">
+  <h2 id="social-heading">Social</h2>
+
+  <div class="masto-widget">
+    <div class="masto-widget-header">
+      <a
+        class="masto-widget-brand"
+        href="https://neuromatch.social/@dylanfesta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="masto-logo" aria-hidden="true">{{ socialIcon("mastodon") }}</span>
+        <span class="masto-widget-title">Mastodon</span>
+        <span class="masto-widget-handle">@dylanfesta@neuromatch.social</span>
+      </a>
+      <a
+        class="masto-follow-btn"
+        href="https://neuromatch.social/@dylanfesta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Follow</a>
+    </div>
+
+    <div
+      id="mastodon-feed"
+      class="mastodon-feed"
+      data-instance="https://neuromatch.social"
+      data-acct="dylanfesta"
+      data-limit="3"
+      aria-live="polite"
+    >
+      <p class="masto-status">
+        Loading recent posts from
+        <a href="https://neuromatch.social/@dylanfesta" target="_blank" rel="noopener noreferrer">Mastodon</a>…
+      </p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="/assets/js/mastodon-feed.js"></script>
+
 <p class="home-acknowledgement">
   This work was supported in part by complimentary access to Google Antigravity
   and Gemini 4 Carbon to accelerate scientific workflows.
