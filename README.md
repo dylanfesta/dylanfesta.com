@@ -1,5 +1,7 @@
 # dylanfesta.com
 
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
+
 Personal website for **Dylan Festa** — built with [Eleventy (11ty)](https://www.11ty.dev/), modern native CSS (5 switchable themes with Light/Dark mode), build-time $\text{KaTeX}$ math, and **Rust + WebAssembly (`egui`)** interactive demos.
 
 ## Quick Start
@@ -48,6 +50,12 @@ In **Cloudflare Pages**:
 3. Leave **Build command** **empty** (already built by GitHub Actions).
 4. Set **Build output directory** to `/`.
 5. Attach custom domain `dylanfesta.com` — the published site is served at `https://dylanfesta.com/` (with WIP placeholders for sections in `wipSections`) while a synchronized alpha preview with full draft content is served at `https://dylanfesta.com/alpha-version/`.
+
+## License
+
+The website source code, templates, stylesheets, and interactive demos in this repository are released under the [CC0 1.0 Universal](LICENSE) public domain dedication.
+
+**Exceptions:** Scientific publication PDFs (`src/assets/pdfs/`) and associated paper figures (`src/assets/img/`) are **not** covered by CC0. They remain subject to the respective licenses and copyright terms of their original journals, preprint servers (such as bioRxiv), and authors — please refer to each publication's DOI or publisher page for reuse terms.
 
 ## Acknowledgements
 

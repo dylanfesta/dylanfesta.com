@@ -15,3 +15,8 @@
   language: Julia
   url: https://github.com/dylanfesta/SmoothedSpectralAbscissa.jl
   description: "Julia package for computing the smoothed spectral abscissa of a square matrix, along with its Jacobian. Focused on speed and optimization."
+
+- name: dylanfesta.com
+  language: JS (Eleventy)
+  url: https://github.com/dylanfesta/dylanfesta.com
+  description: "The website you're currently viewing is also completely open-source.  Feel free to use it as a template for your own web page!"
