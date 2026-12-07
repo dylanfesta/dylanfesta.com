@@ -1,3 +1,4 @@
+{% set isWip = (not build.isAlpha) and section and (site.wipSections and (section in site.wipSections)) %}
 <!DOCTYPE html>
 <html lang="en" data-theme="{{ site.defaultTheme }}" data-default-theme="{{ site.defaultTheme }}">
 <head>
@@ -16,7 +17,7 @@
       }
     } catch {}
   </script>
-  {% if site.pathPrefix != "/" %}
+  {% if build.isAlpha or isWip %}
     <meta name="robots" content="noindex">
   {% endif %}
   <title>{% if title and title != "Home" %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}</title>
@@ -35,11 +36,15 @@
     <div class="container">
       {% if not hidePageHeader %}
         <h1 id="main-content" tabindex="-1">{{ heading or title }}</h1>
-        {% if intro %}
+        {% if intro and not isWip %}
           <p class="page-intro">{{ intro }}</p>
         {% endif %}
       {% endif %}
-      {{ content | safe }}
+      {% if isWip %}
+        {% include "partials/wip-placeholder.njk" %}
+      {% else %}
+        {{ content | safe }}
+      {% endif %}
     </div>
   </main>
 

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import yaml from "js-yaml";
@@ -124,7 +124,12 @@ function readSiteConfig() {
 
 export default function (eleventyConfig) {
   const siteConfig = readSiteConfig();
-  const rawPrefix = process.env.PATH_PREFIX || siteConfig.pathPrefix || "/";
+  const siteMode = process.env.SITE_MODE === "alpha" ? "alpha" : "production";
+  const isAlpha = siteMode === "alpha";
+  const defaultPrefix = isAlpha
+    ? siteConfig.alphaPrefix || "/alpha-version/"
+    : siteConfig.pathPrefix || "/";
+  const rawPrefix = process.env.PATH_PREFIX || defaultPrefix;
   const normalizedPrefix =
     rawPrefix === "/"
       ? "/"
@@ -132,6 +137,13 @@ export default function (eleventyConfig) {
 
   const subDir = normalizedPrefix === "/" ? "" : normalizedPrefix.replace(/^\/+|\/+$/g, "");
   const outputDir = subDir ? path.posix.join("_site", subDir) : "_site";
+
+  // Expose active build mode and prefix to templates and computed data
+  eleventyConfig.addGlobalData("build", {
+    mode: siteMode,
+    isAlpha,
+    pathPrefix: normalizedPrefix,
+  });
 
   // Enable YAML files in src/_data/
   eleventyConfig.addDataExtension("yaml,yml", (contents) => yaml.load(contents));
@@ -174,39 +186,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("demos", (collectionApi) =>
     collectionApi.getFilteredByGlob("src/demos/*.md")
   );
-
-  // When publishing a preview at /alpha-version/, write a minimal root _site/index.html
-  // so dylanfesta.com/ shows a clean stub while dylanfesta.com/alpha-version/ serves the site.
-  eleventyConfig.on("eleventy.after", () => {
-    if (normalizedPrefix === "/") return;
-    mkdirSync("_site", { recursive: true });
-    const rootStub = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex">
-  <title>${siteConfig.title || "Dylan Festa"}</title>
-  <style>
-    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-    body {
-      min-block-size: 100dvh; margin: 0; display: grid; place-items: center;
-      padding: 2rem; text-align: center; line-height: 1.6;
-    }
-    p { opacity: 0.75; margin-block-start: 0.4rem; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>${siteConfig.title || "Dylan Festa"}</h1>
-    <p>Website under construction.</p>
-  </main>
-</body>
-</html>
-`;
-    writeFileSync(path.resolve("_site/index.html"), rootStub, "utf8");
-  });
 
   return {
     pathPrefix: normalizedPrefix,

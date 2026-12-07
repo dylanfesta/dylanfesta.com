@@ -2,10 +2,17 @@ title: Dylan Festa
 subtitle: Independent Researcher
 domain: https://dylanfesta.com
 
-# Set to "/alpha-version/" to publish your draft at dylanfesta.com/alpha-version/
-# while keeping dylanfesta.com/ on a minimal "under construction" stub.
-# Change to "/" when ready to launch at the root domain!
-pathPrefix: /alpha-version/
+# Published site lives at "/" and an alpha preview is built at "/alpha-version/".
+pathPrefix: /
+alphaPrefix: /alpha-version/
+
+# Sections listed here show a "Work in Progress" placeholder on the live root site
+# while rendering full draft/template content under /alpha-version/.
+# Remove a section name once it is ready to go live.
+wipSections:
+  - research
+  - demos
+  - notes
 
 # Default theme loaded for visitors.
 # Options: notebook | swiss | academic | nordic | cringe

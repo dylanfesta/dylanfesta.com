@@ -6,8 +6,9 @@ Personal research website for **Dylan Festa**, built as a multi-page static site
 
 ## Key Commands
 
-- `npm run dev` — Start the local Eleventy dev server (auto-reloads Markdown, YAML, and CSS).
-- `npm run build` — Build Eleventy static output into `_site/` (fast; reuses existing `.wasm` builds).
+- `npm run dev` — Start the local Eleventy dev server for the published root site (`http://localhost:8080/`).
+- `npm run dev:alpha` — Start the local Eleventy dev server for the `/alpha-version/` preview (`http://localhost:8080/alpha-version/`).
+- `npm run build` — Clean `_site/` and build both the published root site (`_site/`) and synchronized alpha preview (`_site/alpha-version/`).
 - `npm run build:wasm` — Compile all Rust crates in `crates/*` into `src/assets/wasm/<crate>/` via `wasm-pack`.
 - `npm run build:all` — Build both Rust/Wasm bundles and Eleventy (`_site/`).
 - `cargo run -p poisson-spikes` — Run and debug a simulation crate natively on Linux desktop before compiling to Wasm.
@@ -18,7 +19,7 @@ Personal research website for **Dylan Festa**, built as a multi-page static site
    - Keep pages crisp and separate (avoid single-page endless scrolling): Home (`/`), Research (`/research/`), Publications (`/publications/`), Code (`/code/`), Demos (`/demos/`), and Notes (`/notes/`).
    - Publications (`src/_data/publications.yaml`) and Code (`src/_data/code.yaml`) are **manually curated YAML** files.
    - Site-wide configuration (including `defaultTheme`, `showThemePicker`, and `pathPrefix`) lives in `src/_data/site.yaml`.
-   - **Alpha preview vs. root launch:** `pathPrefix: /alpha-version/` builds the full site under `_site/alpha-version/` (with `noindex`) and writes a minimal *"under construction"* page at `_site/index.html`. Change `pathPrefix` to `/` in `src/_data/site.yaml` to publish at the root domain.
+   - **Published root vs. `/alpha-version/` preview:** `npm run build` compiles the site twice from the same `src/` files—once at `/` (`_site/`) and once at `/alpha-version/` (`_site/alpha-version/`, with `noindex`). Sections listed in `wipSections` (`src/_data/site.yaml`) render a "Work in Progress" placeholder at `/` (with subpages omitted) while rendering full draft content under `/alpha-version/`. Remove a section from `wipSections` to publish it live.
 
 2. **Styling & Themes (`src/assets/css/`)**
    - **Pure modern native CSS only** (no Sass/Tailwind/preprocessors): use cascade layers (`@layer`), native CSS nesting, logical properties, and CSS Custom Properties (`--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--border`).

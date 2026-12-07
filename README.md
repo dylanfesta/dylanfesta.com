@@ -8,11 +8,14 @@ Personal website for **Dylan Festa** — built with [Eleventy (11ty)](https://ww
 # 1. Build the Rust -> WebAssembly demo bundle(s) (needed once, or after editing crates/*)
 npm run build:wasm
 
-# 2. Start the local Eleventy live-reload server
+# 2. Start the local Eleventy live-reload server (published root at http://localhost:8080/)
 npm run dev
+
+# Or preview the /alpha-version/ build (full draft content at http://localhost:8080/alpha-version/)
+npm run dev:alpha
 ```
 
-When `pathPrefix` in `src/_data/site.yaml` is set to `/alpha-version/`, open `http://localhost:8080/alpha-version/` locally.
+Sections listed under `wipSections` in `src/_data/site.yaml` show a "Work in Progress" placeholder on the published root site while rendering full draft content under `/alpha-version/`. Remove a section from `wipSections` when it is ready to go live.
 
 ### Native Rust Simulation Development
 
@@ -31,7 +34,7 @@ cargo run -p poisson-spikes
 | Add or edit Publications | `src/_data/publications.yaml` |
 | Add or edit Code / Packages | `src/_data/code.yaml` |
 | Write a new Note | Add `src/notes/my-note.md` |
-| Change default theme or launch from `/alpha-version/` to `/` | `src/_data/site.yaml` |
+| Change default theme or graduate WIP sections to live | `src/_data/site.yaml` |
 | Customize or add CSS themes | `src/assets/css/themes.css` |
 | Add a new Rust + Wasm demo | Copy `crates/poisson-spikes` to `crates/<new-demo>`, run `npm run build:wasm`, and add `src/demos/<new-demo>.md` |
 
@@ -44,7 +47,7 @@ In **Cloudflare Pages**:
 2. Set **Production branch** to `deploy`.
 3. Leave **Build command** **empty** (already built by GitHub Actions).
 4. Set **Build output directory** to `/`.
-5. Attach custom domain `dylanfesta.com` — your preview will live at `https://dylanfesta.com/alpha-version/` while `https://dylanfesta.com/` displays the minimal construction stub until you switch `pathPrefix: /` in `src/_data/site.yaml`.
+5. Attach custom domain `dylanfesta.com` — the published site is served at `https://dylanfesta.com/` (with WIP placeholders for sections in `wipSections`) while a synchronized alpha preview with full draft content is served at `https://dylanfesta.com/alpha-version/`.
 
 ## Acknowledgements
 

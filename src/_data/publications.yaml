@@ -44,10 +44,11 @@
   hasstar: false
   doi: https://doi.org/10.7554/eLife.75826
   pdf: /assets/pdfs/wosniack-2022-drosophila-foraging.pdf
-  image: /assets/img/pub-placeholder.svg
+  image: /assets/img/wosniacketal001.png
+  code: https://doi.org/10.5281/zenodo.7438188 
   summary:
-    - "[Placeholder paragraph 1] Summary of how Drosophila larvae adapt their foraging strategies when encountering changing food distributions."
-    - "[Placeholder paragraph 2] Highlight of the behavioral experiments and quantitative model linking exploration-exploitation trade-offs to resource availability."
+    - "Using experiments and modeling, we studied how drosophila larvae adapt their foraging behavior to food quality and food spatial distribution. We characterized the strategies adopted by larvae to increase the proportion of time spent in food patches, and how it depended on nutrients (yeast, sucrose, agar)"
+    - "Genetic background was also found to influence foraging behavior, as some larvae had a clear bias towards exploration (rovers) while others appeared more stationary, exploiting the known resources (sitters).  "
 
 - title: Neuronal variability reflects probabilistic inference tuned to natural image statistics
   authors: Dylan Festa, Amir Aschner, Aida Davila, Adam Kohn, Ruben Coen-Cagli
@@ -67,10 +68,10 @@
   year: 2017
   hasstar: true
   pdf: /assets/pdfs/festa-2017-phd-thesis.pdf
-  image: /assets/img/pub-placeholder.svg
+  image: /assets/img/festathesis001.png
   summary:
     - "My PhD thesis reports several extensions of the model proposed in NeurIPS 2014 (see below). I trained attractor networks with supralinear dynamics, and dense, analog memories. I show through numerical testing that the capacity is equivalent to the number of units designated as auxiliary within the network."
-    - "I also show how memories can be cued, recalled and mantained through oscillations."
+    - "I also show how memories can be cued, recalled and maintained through oscillations."
 
 - title: Analog Memories in a Balanced Rate-Based Network of E-I Neurons
   authors: Dylan Festa, Guillaume Hennequin, Máté Lengyel
@@ -78,6 +79,6 @@
   year: 2014
   hasstar: false
   pdf: /assets/pdfs/festa-2014-analog-memories.pdf
-  image: /assets/img/pub-placeholder.svg
+  image: /assets/img/festaneurips001.png
   summary:
     - "We implemented an attractor network with excitatory and inhibitory units, trained by minimization of smoothed spectral abscissa."

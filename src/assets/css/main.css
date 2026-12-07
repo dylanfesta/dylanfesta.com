@@ -981,6 +981,31 @@
   }
 
   /* ==========================================================================
+     Work-in-Progress Placeholder
+     ========================================================================== */
+  .wip-placeholder {
+    margin-block: 2rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+
+    & img {
+      display: block;
+      inline-size: min(100%, 20rem);
+      block-size: auto;
+    }
+
+    & figcaption {
+      color: var(--muted);
+      font-size: 1rem;
+      max-inline-size: 38ch;
+    }
+  }
+
+  /* ==========================================================================
      Site Footer & Subtle Live Theme Switcher
      ========================================================================== */
   .site-footer {

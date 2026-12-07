@@ -2,6 +2,7 @@
 layout: layouts/base.njk
 title: Research
 heading: Research Interests
+section: research
 intro: "[One-sentence overview placeholder]"
 ---
 <div class="prose">
