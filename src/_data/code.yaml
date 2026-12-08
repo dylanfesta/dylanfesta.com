@@ -4,7 +4,7 @@
 - name: "RSS-DecisionRanking4Science"
   language: "Rust/Tauri/JavaScript (vibecoded)"
   url: https://github.com/dylanfesta/RSS-DecisionRanking4Science
-  description: "Local, cross-platform desktop app (with full AI agent skill support) that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models."
+  description: "Local, cross-platform desktop app (with full AI agent skill support) that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models. I built it to keep up with the literature without relying on paywalled and black-box recommendation systems."
 
 - name: HawkesPlasticNetworks.jl
   language: Julia
