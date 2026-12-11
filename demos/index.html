@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-default-theme="notebook">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+      const savedTheme = localStorage.getItem("site-theme");
+      if (savedTheme) {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  
+    <meta name="robots" content="noindex">
+  
+  <title>Demos | Dylan Festa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="header-inner">
+    
+      <a class="site-brand" href="/">Dylan Festa</a>
+    
+
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          
+            
+            <li>
+              <a
+                href="/"
+                
+                aria-describedby="nav-tip-1"
+              >Home</a>
+              
+                <span id="nav-tip-1" class="nav-tooltip" role="tooltip">Homepage &amp; bio</span>
+              
+            </li>
+          
+            
+            <li>
+              <a
+                href="/publications/"
+                
+                aria-describedby="nav-tip-2"
+              >Publications</a>
+              
+                <span id="nav-tip-2" class="nav-tooltip" role="tooltip">My list of publications, with pdfs included</span>
+              
+            </li>
+          
+            
+            <li>
+              <a
+                href="/research/"
+                
+                aria-describedby="nav-tip-3"
+              >Research</a>
+              
+                <span id="nav-tip-3" class="nav-tooltip" role="tooltip">What I am working on</span>
+              
+            </li>
+          
+            
+            <li>
+              <a
+                href="/code/"
+                
+                aria-describedby="nav-tip-4"
+              >Code</a>
+              
+                <span id="nav-tip-4" class="nav-tooltip" role="tooltip">Open-source software &amp; packages I coded</span>
+              
+            </li>
+          
+            
+            <li>
+              <a
+                href="/demos/"
+                aria-current="page"
+                aria-describedby="nav-tip-5"
+              >Demos</a>
+              
+                <span id="nav-tip-5" class="nav-tooltip" role="tooltip">Interactive simulations based on my research and packages</span>
+              
+            </li>
+          
+            
+            <li>
+              <a
+                href="/notes/"
+                
+                aria-describedby="nav-tip-6"
+              >Notes</a>
+              
+                <span id="nav-tip-6" class="nav-tooltip" role="tooltip">Thoughts, notes, opinions, posts, etc</span>
+              
+            </li>
+          
+        </ul>
+      </nav>
+
+      <button id="scheme-toggle" class="scheme-toggle" type="button">
+        <span class="scheme-option-dark">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="visually-hidden">Switch to dark theme</span>
+          <span class="nav-tooltip" aria-hidden="true">Switch to dark theme</span>
+        </span>
+        <span class="scheme-option-light">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="visually-hidden">Switch to light theme</span>
+          <span class="nav-tooltip" aria-hidden="true">Switch to light theme</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <main class="site-main">
+    <div class="container">
+      
+        <h1 id="main-content" tabindex="-1">Interactive Demos</h1>
+        
+      
+      
+        <figure class="wip-placeholder">
+  <img
+    src="/assets/images/work_in_progress_smaller.png"
+    alt="Illustration of a cartoon neuron in a hard hat with a shovel and traffic cone, reading Work in Progress"
+    width="800"
+    height="800"
+    decoding="async"
+  >
+  <figcaption>This section is currently under construction. Check back soon!</figcaption>
+</figure>
+
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <span>dylanfesta.com</span>
+
+    
+      <div class="theme-picker">
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select">
+          
+            <option value="notebook" selected>Lab Notebook</option>
+          
+            <option value="swiss">Swiss Sans</option>
+          
+            <option value="academic">Academic Paper</option>
+          
+            <option value="nordic">Nordic Slate</option>
+          
+            <option value="cringe">Violent 90s (Fun)</option>
+          
+        </select>
+      </div>
+    
+  </div>
+</footer>
+
+</body>
+</html>
