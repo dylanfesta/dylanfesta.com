@@ -6,6 +6,11 @@
   url: https://github.com/dylanfesta/RSS-DecisionRanking4Science
   description: "Local, cross-platform desktop app (with full AI agent skill support) that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models. I built it to keep up with the literature without relying on paywalled and black-box recommendation systems."
 
+- name: WikiReportsQuartoTemplate
+  language: Quarto
+  url: https://github.com/dylanfesta/WikiReportsQuartoTemplate
+  description: "Template for writing scientific project reports and small wikis as a Quarto website, published automatically via GitHub Pages. Includes Git LFS attachment tracking and bundled AI agent skills for authoring pages, managing attachments, and repository setup."
+
 - name: HawkesPlasticNetworks.jl
   language: Julia
   url: https://github.com/dylanfesta/HawkesPlasticNetworks.jl 
