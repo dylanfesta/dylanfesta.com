@@ -1,0 +1,15 @@
+---js
+{
+  eleventyExcludeFromCollections: true,
+  eleventyComputed: {
+    permalink(data) {
+      return data.build?.isAlpha ? false : "/robots.txt";
+    },
+  },
+}
+---
+User-agent: *
+Allow: /
+Disallow: {{ site.alphaPrefix or "/alpha-version/" }}
+
+Sitemap: {{ site.domain }}/sitemap.xml

@@ -166,6 +166,85 @@ export default function (eleventyConfig) {
     return d.toISOString().slice(0, 10);
   });
 
+  eleventyConfig.addFilter("jsonLd", (obj) =>
+    JSON.stringify(obj, null, 2).replace(/<\//g, "<\\/")
+  );
+
+  eleventyConfig.addFilter("personJsonLd", (site) => {
+    const sameAs = [
+      ...(site.social || []).map((s) => s.url),
+      ...(site.extraSameAs || []),
+    ].filter(Boolean);
+
+    const person = {
+      "@type": "Person",
+      "@id": `${site.domain}/#person`,
+      name: site.title,
+      url: `${site.domain}/`,
+      image: `${site.domain}${site.ogImage || "/assets/images/profile.jpg"}`,
+      jobTitle: site.subtitle,
+      description: site.description,
+      knowsAbout: site.knowsAbout || [],
+      sameAs,
+    };
+
+    const website = {
+      "@type": "WebSite",
+      "@id": `${site.domain}/#website`,
+      url: `${site.domain}/`,
+      name: `${site.title} — ${site.subtitle}`,
+      description: site.description,
+      author: { "@id": `${site.domain}/#person` },
+    };
+
+    return JSON.stringify(
+      { "@context": "https://schema.org", "@graph": [website, person] },
+      null,
+      2
+    ).replace(/<\//g, "<\\/");
+  });
+
+  eleventyConfig.addFilter("publicationsJsonLd", (publications, site) => {
+    const items = (publications || []).map((pub) => {
+      const authors = String(pub.authors || "")
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .map((name) =>
+          name === site.title
+            ? { "@type": "Person", "@id": `${site.domain}/#person`, name }
+            : { "@type": "Person", name }
+        );
+
+      const entry = {
+        "@type": "ScholarlyArticle",
+        headline: pub.title,
+        author: authors,
+        datePublished: pub.year ? String(pub.year) : undefined,
+        isPartOf: pub.venue
+          ? { "@type": "Periodical", name: pub.venue }
+          : undefined,
+        sameAs: pub.doi ? String(pub.doi).trim() : undefined,
+        url: pub.pdf ? `${site.domain}${pub.pdf}` : pub.doi ? String(pub.doi).trim() : undefined,
+        description: Array.isArray(pub.summary) ? pub.summary.join(" ").trim() : undefined,
+      };
+      return entry;
+    });
+
+    return JSON.stringify(
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `Publications | ${site.title}`,
+        url: `${site.domain}/publications/`,
+        about: { "@id": `${site.domain}/#person` },
+        mainEntity: items,
+      },
+      null,
+      2
+    ).replace(/<\//g, "<\\/");
+  });
+
   // Static assets passthrough
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({

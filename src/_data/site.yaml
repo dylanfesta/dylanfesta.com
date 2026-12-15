@@ -1,6 +1,22 @@
 title: Dylan Festa
-subtitle: Independent Researcher
+subtitle: Independent Computational Neuroscience Researcher
 domain: https://dylanfesta.com
+description: >-
+  Personal website of Dylan Festa, Independent Computational Neuroscience Researcher.
+  Publications, open-source software, and research on neural circuits, synaptic plasticity,
+  and probabilistic inference.
+ogImage: /assets/images/profile.jpg
+
+knowsAbout:
+  - Computational Neuroscience
+  - Theoretical Neuroscience
+  - Neural Circuits
+  - Synaptic Plasticity
+  - Probabilistic Inference
+  - Neural Data Analysis
+
+extraSameAs:
+  - https://scholar.google.com/citations?user=vWwP_bIAAAAJ
 
 # Published site lives at "/" and an alpha preview is built at "/alpha-version/".
 pathPrefix: /

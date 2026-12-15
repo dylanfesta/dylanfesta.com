@@ -2,7 +2,8 @@
 layout: layouts/home.njk
 title: Home
 heading: Dylan Festa
-tagline: Independent Researcher in Computational Neuroscience
+tagline: Independent Computational Neuroscience Researcher
+description: "Dylan Festa is an Independent Computational Neuroscience Researcher working on neural circuits, synaptic plasticity, probabilistic inference, and open-source scientific tools."
 meta: "(he/him/his) · 🇮🇹 🍕🍷😴"
 avatar: /assets/images/profile.jpg
 avatarAlt: Portrait of Dylan Festa

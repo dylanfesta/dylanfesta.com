@@ -1,0 +1,51 @@
+---js
+{
+  eleventyExcludeFromCollections: true,
+  eleventyComputed: {
+    permalink(data) {
+      return data.build?.isAlpha ? false : "/llms.txt";
+    },
+  },
+}
+---
+# {{ site.title | safe }}
+
+> {{ site.subtitle | safe }}. {{ site.description | safe }}
+
+## About
+
+- Name: {{ site.title | safe }}
+- Role: {{ site.subtitle | safe }}
+- Website: {{ site.domain }}/
+- Research areas: {{ site.knowsAbout | join(", ") | safe }}
+
+## Pages
+
+- [Home]({{ site.domain }}/): Biography, research background, and links.
+- [Publications]({{ site.domain }}/publications/): Peer-reviewed papers, preprints, and PhD thesis with direct PDFs and DOIs.
+- [Code & Software]({{ site.domain }}/code/): Open-source scientific tools and Julia packages.
+
+## Profiles
+
+{%- for profile in site.social %}
+- [{{ profile.name | safe }}]({{ profile.url }}) ({{ profile.handle | safe }})
+{%- endfor %}
+{%- for url in site.extraSameAs %}
+- [Google Scholar]({{ url }})
+{%- endfor %}
+
+## Publications
+
+{%- for pub in publications %}
+{%- set links = [] %}
+{%- if pub.doi %}{% set links = (links.push("DOI: " + (pub.doi | trim)), links) %}{% endif %}
+{%- if pub.pdf %}{% set links = (links.push("PDF: " + site.domain + pub.pdf), links) %}{% endif %}
+{%- if pub.code %}{% set links = (links.push("Code: " + (pub.code | trim)), links) %}{% endif %}
+- **{{ pub.title | safe }}** ({{ pub.year }}) — {{ pub.authors | safe }}. *{{ pub.venue | safe }}*.{% if links.length %} {{ links | join(" | ") | safe }}{% endif %}
+{%- endfor %}
+
+## Open-Source Software
+
+{%- for repo in code %}
+- [{{ repo.name | safe }}]({{ repo.url | trim }}){% if repo.language %} ({{ repo.language | safe }}){% endif %}: {{ repo.description | trim | safe }}
+{%- endfor %}

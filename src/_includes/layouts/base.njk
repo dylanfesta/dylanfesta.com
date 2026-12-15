@@ -20,7 +20,38 @@
   {% if build.isAlpha or isWip %}
     <meta name="robots" content="noindex">
   {% endif %}
-  <title>{% if title and title != "Home" %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}</title>
+  {% set pageTitle %}{% if title and title != "Home" %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}{% endset %}
+  {% set pageDescription = description or ((not isWip) and intro) or site.description %}
+  {% set canonicalUrl = site.domain + page.url %}
+  {% set ogImageUrl = site.domain + (ogImage or site.ogImage or "/assets/images/profile.jpg") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="author" content="{{ site.title }}">
+  {% if not build.isAlpha and not isWip %}
+    <link rel="canonical" href="{{ canonicalUrl }}">
+  {% endif %}
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="{{ site.domain }}/llms.txt">
+  <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:image" content="{{ ogImageUrl }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="{{ ogImageUrl }}">
+  {% if not build.isAlpha and not isWip %}
+    {% if page.url == "/" %}
+      <script type="application/ld+json">
+{{ site | personJsonLd | safe }}
+      </script>
+    {% elif page.url == "/publications/" %}
+      <script type="application/ld+json">
+{{ publications | publicationsJsonLd(site) | safe }}
+      </script>
+    {% endif %}
+  {% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
