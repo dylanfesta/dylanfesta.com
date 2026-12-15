@@ -1,0 +1,40 @@
+# Dylan Festa
+
+> Independent Computational Neuroscience Researcher. Personal website of Dylan Festa, Independent Computational Neuroscience Researcher. Publications, open-source software, and research on neural circuits, synaptic plasticity, and probabilistic inference.
+
+## About
+
+- Name: Dylan Festa
+- Role: Independent Computational Neuroscience Researcher
+- Website: https://dylanfesta.com/
+- Research areas: Computational Neuroscience, Theoretical Neuroscience, Neural Circuits, Synaptic Plasticity, Probabilistic Inference, Neural Data Analysis
+
+## Pages
+
+- [Home](https://dylanfesta.com/): Biography, research background, and links.
+- [Publications](https://dylanfesta.com/publications/): Peer-reviewed papers, preprints, and PhD thesis with direct PDFs and DOIs.
+- [Code & Software](https://dylanfesta.com/code/): Open-source scientific tools and Julia packages.
+
+## Profiles
+- [ORCID](https://orcid.org/0000-0003-3803-1542) (0000-0003-3803-1542)
+- [GitHub](https://github.com/dylanfesta) (@dylanfesta)
+- [Mastodon](https://neuromatch.social/@dylanfesta) (@dylanfesta@neuromatch.social)
+- [LinkedIn](https://www.linkedin.com/in/dylanfesta/) (in/dylanfesta)
+- [Google Scholar](https://scholar.google.com/citations?user=vWwP_bIAAAAJ)
+
+## Publications
+- **Heterogeneous plasticity rules generate diverse structures in recurrent networks** (2026) — Claudia Cusseddu, Dylan Festa, Christoph Miehl, Julijana Gjorgjieva. *bioRxiv preprint*. DOI: https://doi.org/10.64898/2026.10.26.760407 | PDF: https://dylanfesta.com/assets/pdfs/cusseddu-2026-heterogeneous-plasticity.pdf | Code: https://github.com/comp-neural-circuits/excitatory-stdp-motifs
+- **Structured stabilization in recurrent neural circuits through inhibitory synaptic plasticity** (2026) — Dylan Festa, Claudia Cusseddu, Julijana Gjorgjieva. *eLife (Reviewed Preprint)*. DOI: https://doi.org/10.7554/eLife.111666.1 | PDF: https://dylanfesta.com/assets/pdfs/festa-2025-structured-stabilization.pdf | Code: https://github.com/comp-neural-circuits/structured-stabilization-in-recurrent-neural-circuits/
+- **Formation and computational implications of assemblies in neural circuits** (2023) — Christoph Miehl, Sebastian Onasch, Dylan Festa, Julijana Gjorgjieva. *The Journal of Physiology, 601(15), 3071–3090*. DOI: https://doi.org/10.1113/JP282750 | PDF: https://dylanfesta.com/assets/pdfs/miehl-2023-assemblies-neural-circuits.pdf
+- **Adaptation of Drosophila larva foraging in response to changes in food resources** (2022) — Marina E. Wosniack, Dylan Festa, Nan Hu, Julijana Gjorgjieva, Jimena Berni. *eLife, 11, e75826*. DOI: https://doi.org/10.7554/eLife.75826 | PDF: https://dylanfesta.com/assets/pdfs/wosniack-2022-drosophila-foraging.pdf | Code: https://doi.org/10.5281/zenodo.7438188
+- **Neuronal variability reflects probabilistic inference tuned to natural image statistics** (2021) — Dylan Festa, Amir Aschner, Aida Davila, Adam Kohn, Ruben Coen-Cagli. *Nature Communications, 12, 3635*. DOI: https://doi.org/10.1038/s41467-021-23838-x | PDF: https://dylanfesta.com/assets/pdfs/festa-2021-neuronal-variability.pdf
+- **A Rate-based Model of Memory Storage in Neural Circuits** (2017) — Dylan Festa. *PhD Thesis, Department of Engineering (Computational and Biological Learning Lab), University of Cambridge*. PDF: https://dylanfesta.com/assets/pdfs/festa-2017-phd-thesis.pdf
+- **Analog Memories in a Balanced Rate-Based Network of E-I Neurons** (2014) — Dylan Festa, Guillaume Hennequin, Máté Lengyel. *Advances in Neural Information Processing Systems (NeurIPS)*. PDF: https://dylanfesta.com/assets/pdfs/festa-2014-analog-memories.pdf
+
+## Open-Source Software
+- [RSS-DecisionRanking4Science](https://github.com/dylanfesta/RSS-DecisionRanking4Science) (Rust/Tauri/JavaScript (vibecoded)): Local, cross-platform desktop app (with full AI agent skill support) that turns scientific RSS feeds into personalized, ranked reading lists using fast and ultra-cheap AI decision models. I built it to keep up with the literature without relying on paywalled and black-box recommendation systems.
+- [LectureTranscriber](https://github.com/dylanfesta/LectureTranscriber) (Rust/Tauri/JavaScript (vibecoded)): Cross-platform desktop app that turns YouTube lectures, local videos, and audio files into an interactive study workspace using cloud Speech-to-Text and LLM APIs (via OpenRouter or compatible gateways). Features a 3-pane synced player, clickable inline Markdown transcript editing, thematic section summaries, and one-click exports (.md, .txt, .srt, and PNG slide frames).
+- [WikiReportsQuartoTemplate](https://github.com/dylanfesta/WikiReportsQuartoTemplate) (Quarto): Template for writing scientific project reports and small wikis as a Quarto website, published automatically via GitHub Pages. Includes Git LFS attachment tracking and bundled AI agent skills for authoring pages, managing attachments, and repository setup.
+- [HawkesPlasticNetworks.jl](https://github.com/dylanfesta/HawkesPlasticNetworks.jl) (Julia): Julia package that simulates spiking networks that fire with Poisson statistics. It is mainly focused on speed and on the implementation of spike-timing dependent plasticity. It's not a general tool for arbitrary Hawkes processes.
+- [SmoothedSpectralAbscissa.jl](https://github.com/dylanfesta/SmoothedSpectralAbscissa.jl) (Julia): Julia package for computing the smoothed spectral abscissa of a square matrix, along with its Jacobian. Focused on speed and optimization.
+- [dylanfesta.com](https://github.com/dylanfesta/dylanfesta.com) (JS (Eleventy)): The website you're currently viewing is also completely open-source.  Feel free to use it as a template for your own web page!
